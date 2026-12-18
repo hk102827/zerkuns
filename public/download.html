@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#050b18" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="Zerkun" />
+    <script>
+        window.deferredPrompt = null;
+        window.addEventListener('beforeinstallprompt', function (e) {
+            e.preventDefault();
+            window.deferredPrompt = e;
+            window.dispatchEvent(new CustomEvent('pwa-ready'));
+        });
+    </script>
+    <link rel="manifest" href="manifest.json" />
+    <link rel="icon" type="image/x-icon" href="favicon.ico?v=12" />
+    <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192x192.png?v=12" />
+    <link rel="icon" type="image/png" sizes="512x512" href="icons/icon-512x512.png?v=12" />
+    <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32x32.png?v=12" />
+    <link rel="shortcut icon" href="icons/icon-192x192.png?v=12" />
+    <link rel="apple-touch-icon" href="icons/icon-192x192.png?v=12" />
+    <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png?v=12" />
+    <link rel="stylesheet" href="pwa.css?v=13" />
+    <script src="pwa.js?v=13"></script>
+    <title>Zerkun — Download & Install App</title>
+    <style>
+        :root { --bg:#0f0c29; --gold:#f5b70a; --text:#e7e9f5; --muted:#9aa0c3; }
+        * { box-sizing: border-box; }
+        body {
+            margin: 0; min-height: 100vh; color: var(--text);
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background: radial-gradient(1200px 600px at 50% -10%, #2a1b5e 0%, var(--bg) 55%);
+            display: flex; align-items: center; justify-content: center; padding: 28px 16px;
+        }
+        .card { max-width: 440px; width: 100%; text-align: center; }
+        .icon {
+            width: 112px; height: 112px; border-radius: 26px;
+            border: 1px solid rgba(245,183,10,.35);
+            box-shadow: 0 10px 40px rgba(245,183,10,.18);
+        }
+        h1 { font-size: 26px; margin: 18px 0 6px; }
+        .tag { color: var(--muted); font-size: 14px; margin: 0 0 20px; }
+        .meta { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; margin: 0 0 22px; }
+        .chip {
+            background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.12);
+            padding: 6px 12px; border-radius: 999px; font-size: 12px; color: var(--muted);
+        }
+        .dl {
+            display: block; text-decoration: none; padding: 16px; border-radius: 14px;
+            background: linear-gradient(180deg, #ffd34d, var(--gold)); color: #221602;
+            font-weight: 800; font-size: 18px;
+            box-shadow: 0 12px 30px rgba(245,183,10,.35);
+        }
+        .dl:active { transform: scale(.985); }
+        .dl small { display: block; font-weight: 600; font-size: 12px; opacity: .75; margin-top: 3px; }
+        .steps {
+            margin-top: 26px; text-align: left; padding: 18px;
+            background: rgba(255,255,255,.04); border: 1px solid rgba(255,255,255,.1);
+            border-radius: 16px;
+        }
+        .steps h2 {
+            font-size: 13px; text-transform: uppercase; letter-spacing: .08em;
+            color: var(--gold); margin: 0 0 12px;
+        }
+        .step { display: flex; gap: 12px; margin: 10px 0; color: var(--muted); font-size: 14px; line-height: 1.5; }
+        .step b { color: var(--text); }
+        .n {
+            flex: 0 0 24px; height: 24px; border-radius: 999px; margin-top: 1px;
+            background: #1a1446; border: 1px solid var(--gold); color: var(--gold);
+            font-weight: 700; font-size: 12px;
+            display: flex; align-items: center; justify-content: center;
+        }
+        .footer { margin-top: 22px; color: var(--muted); font-size: 12px; line-height: 1.7; }
+        .url { word-break: break-all; color: var(--text); }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <img class="icon" src="icons/icon-192x192.png?v=12" alt="Zerkun" onerror="this.src='icons/icon-maskable-192x192.png?v=12'" />
+        <h1>Zerkun App</h1>
+        <p class="tag">Install and use this web app directly on your mobile device 📲</p>
+
+        <div class="meta">
+            <span class="chip">PWA Ready</span>
+            <span class="chip">Android & iPhone</span>
+            <span class="chip" id="sizeChip">App</span>
+        </div>
+
+        <button type="button" class="dl" style="margin-bottom:14px;background:linear-gradient(100deg,#087bff,#00d9ff);color:#04111f;border:none;cursor:pointer;width:100%;box-shadow:0 12px 30px rgba(0,169,255,.35);" onclick="window.promptPwaInstall()">
+            📲 1-Click App Install (Direct)
+            <small style="color:#04111f;opacity:0.9;font-weight:700;">Direct Home Screen Install • Works like WhatsApp & Facebook</small>
+        </button>
+
+        <div class="steps">
+            <h2>How to Install?</h2>
+            <div class="step"><span class="n">1</span><span>Tap the <b>1-Click App Install</b> button above.</span></div>
+            <div class="step"><span class="n">2</span><span>Tap <b>"Install"</b> on the browser prompt on your screen.</span></div>
+            <div class="step"><span class="n">3</span><span>Done! <b>Zerkun</b> will be added directly to your mobile home screen with its official app icon.</span></div>
+        </div>
+
+        <div class="footer">
+            Share this page with friends to download the app:<br />
+            <span class="url" id="shareUrl"></span><br />
+            © <span id="yr"></span> Zerkun
+        </div>
+    </div>
+
+    <script>
+        document.getElementById('yr').textContent = new Date().getFullYear();
+        document.getElementById('shareUrl').textContent = location.href;
+    </script>
+</body>
+</html>

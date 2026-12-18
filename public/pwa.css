@@ -1,0 +1,367 @@
+/**
+ * MetaMiner PWA Mobile Ergonomics & App-like Experience (v3.0)
+ * Matches WhatsApp / Facebook app-like fluidity, safe areas & touch feedback
+ */
+
+:root {
+    --pwa-safe-top: env(safe-area-inset-top, 0px);
+    --pwa-safe-bottom: env(safe-area-inset-bottom, 0px);
+    --pwa-safe-left: env(safe-area-inset-left, 0px);
+    --pwa-safe-right: env(safe-area-inset-right, 0px);
+}
+
+/* Fast touch & remove tap highlight */
+html, body {
+    -webkit-tap-highlight-color: transparent;
+    -webkit-touch-callout: none;
+    overscroll-behavior-y: auto;
+    touch-action: auto;
+}
+
+/* App Chrome & interactive elements should not have document text selection */
+nav, header, footer, button, .btn, .bbtn, .bottom-nav, .app-brand, .dash-shortcut, .dash-stat, .app-more-link {
+    -webkit-user-select: none;
+    user-select: none;
+}
+
+/* App-like active press feedback */
+button:active:not(:disabled),
+.btn:active:not(:disabled),
+.bbtn:active:not(:disabled),
+.dash-shortcut:active,
+.app-more-link:active,
+.bottom-nav-link:active {
+    transform: scale(0.96) !important;
+    transition: transform 0.1s ease !important;
+}
+
+/* Standalone PWA adjustments (when opened as installed app) */
+html.is-pwa-standalone {
+    user-select: none;
+}
+
+html.is-pwa-standalone .app-header {
+    padding-top: max(14px, var(--pwa-safe-top)) !important;
+}
+
+html.is-pwa-standalone .bottom-nav {
+    padding-bottom: max(12px, var(--pwa-safe-bottom)) !important;
+}
+
+/* Toast Message */
+.pwa-toast {
+    position: fixed;
+    z-index: 100002;
+    top: max(20px, var(--pwa-safe-top));
+    left: 50%;
+    transform: translateX(-50%);
+    width: min(90%, 360px);
+    padding: 12px 18px;
+    border-radius: 14px;
+    background: rgba(8, 20, 38, 0.96);
+    border: 1px solid rgba(0, 217, 255, 0.35);
+    color: #e6f7ff;
+    font-size: 13px;
+    font-weight: 700;
+    text-align: center;
+    box-shadow: 0 10px 32px rgba(0, 0, 0, 0.5), 0 0 18px rgba(0, 169, 255, 0.25);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    animation: pwaToastIn 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.pwa-toast-hide {
+    opacity: 0;
+    transform: translate(-50%, -15px);
+    transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+@keyframes pwaToastIn {
+    from { opacity: 0; transform: translate(-50%, -20px); }
+    to { opacity: 1; transform: translate(-50%, 0); }
+}
+
+/* Floating PWA Download / Install Banner */
+.pwa-install-banner {
+    position: fixed;
+    z-index: 99999;
+    bottom: max(78px, calc(var(--pwa-safe-bottom) + 68px));
+    left: 50%;
+    transform: translateX(-50%);
+    width: min(92%, 460px);
+    animation: pwaSlideUp 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes pwaSlideUp {
+    from {
+        opacity: 0;
+        transform: translate(-50%, 40px);
+    }
+    to {
+        opacity: 1;
+        transform: translate(-50%, 0);
+    }
+}
+
+.pwa-banner-hiding {
+    animation: pwaSlideDown 0.25s ease forwards;
+}
+
+@keyframes pwaSlideDown {
+    from {
+        opacity: 1;
+        transform: translate(-50%, 0);
+    }
+    to {
+        opacity: 0;
+        transform: translate(-50%, 40px);
+    }
+}
+
+.pwa-banner-card {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 12px 14px;
+    border-radius: 18px;
+    background: rgba(8, 20, 38, 0.94);
+    border: 1px solid rgba(0, 217, 255, 0.32);
+    box-shadow: 0 16px 48px rgba(0, 0, 0, 0.65), 0 0 24px rgba(0, 169, 255, 0.2), inset 0 1px rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+}
+
+.pwa-banner-close {
+    position: absolute;
+    top: -8px;
+    right: -8px;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    border: 1px solid rgba(40, 145, 255, 0.3);
+    background: #050b18;
+    color: #8da6c5;
+    font-size: 16px;
+    line-height: 1;
+    display: grid;
+    place-items: center;
+    cursor: pointer;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.5);
+    transition: color 0.15s ease, background 0.15s ease;
+}
+
+.pwa-banner-close:hover {
+    color: #fff;
+    background: #0b1e38;
+}
+
+.pwa-banner-content {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+    flex: 1;
+}
+
+.pwa-banner-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    flex: 0 0 auto;
+    border: 1px solid rgba(0, 217, 255, 0.35);
+    box-shadow: 0 0 14px rgba(0, 169, 255, 0.2);
+}
+
+.pwa-banner-text {
+    min-width: 0;
+}
+
+.pwa-banner-title {
+    color: #f5f9ff;
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.pwa-banner-desc {
+    color: #8da6c5;
+    font-size: 10.5px;
+    margin-top: 2px;
+    line-height: 1.25;
+}
+
+.pwa-btn-install {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 9px 15px;
+    border-radius: 12px;
+    border: none;
+    background: linear-gradient(100deg, #087bff, #00d9ff);
+    color: #04111f;
+    font-size: 12px;
+    font-weight: 850;
+    cursor: pointer;
+    flex: 0 0 auto;
+    box-shadow: 0 4px 16px rgba(0, 169, 255, 0.3);
+    transition: transform 0.15s ease, filter 0.15s ease;
+}
+
+.pwa-btn-install:hover {
+    filter: brightness(1.1);
+}
+
+.pwa-btn-install:active {
+    transform: scale(0.95);
+}
+
+/* Progress Downloading & Installing Modal */
+.pwa-installing-wrap {
+    position: fixed;
+    inset: 0;
+    z-index: 100000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+.pwa-installing-backdrop {
+    position: absolute;
+    inset: 0;
+    background: rgba(5, 11, 24, 0.88);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+}
+
+.pwa-installing-card {
+    position: relative;
+    width: min(100%, 350px);
+    padding: 28px 24px 24px;
+    border-radius: 24px;
+    background: linear-gradient(145deg, rgba(16, 35, 65, 0.96), rgba(8, 20, 38, 0.98));
+    border: 1px solid rgba(0, 217, 255, 0.35);
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.7), 0 0 32px rgba(0, 169, 255, 0.25);
+    text-align: center;
+    animation: pwaZoomIn 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.pwa-modal-fadeout {
+    opacity: 0;
+    transition: opacity 0.25s ease;
+}
+
+.pwa-installing-icon-wrap {
+    position: relative;
+    width: 76px;
+    height: 76px;
+    margin: 0 auto 16px;
+}
+
+.pwa-installing-icon {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    height: 100%;
+    border-radius: 20px;
+    border: 1px solid rgba(0, 217, 255, 0.4);
+    box-shadow: 0 0 20px rgba(0, 169, 255, 0.3);
+    animation: pwaPulse 1.8s ease-in-out infinite;
+}
+
+.pwa-icon-glow {
+    position: absolute;
+    inset: -6px;
+    border-radius: 24px;
+    background: radial-gradient(circle, rgba(0, 217, 255, 0.4), transparent 70%);
+    filter: blur(10px);
+    animation: pwaGlow 1.8s ease-in-out infinite;
+}
+
+@keyframes pwaPulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+}
+
+@keyframes pwaGlow {
+    0%, 100% { opacity: 0.5; }
+    50% { opacity: 0.9; }
+}
+
+@keyframes pwaZoomIn {
+    from { opacity: 0; transform: scale(0.9); }
+    to { opacity: 1; transform: scale(1); }
+}
+
+.pwa-installing-title {
+    margin: 0 0 14px;
+    color: #f5f9ff;
+    font-size: 17px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+}
+
+.pwa-progress-track {
+    width: 100%;
+    height: 8px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.08);
+    overflow: hidden;
+    position: relative;
+    margin-bottom: 12px;
+}
+
+.pwa-progress-bar {
+    width: 10%;
+    height: 100%;
+    border-radius: 999px;
+    background: linear-gradient(90deg, #087bff, #00d9ff);
+    box-shadow: 0 0 12px rgba(0, 217, 255, 0.6);
+    transition: width 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.pwa-installing-status {
+    margin: 0;
+    color: #8da6c5;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+/* Header App Install Pill Button */
+.app-install-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 6px 13px;
+    border-radius: 999px;
+    background: linear-gradient(110deg, #087bff 0%, #00d9ff 100%);
+    border: 1px solid rgba(0, 217, 255, 0.5);
+    color: #04111f !important;
+    font-size: 11.5px;
+    font-weight: 800;
+    line-height: 1;
+    letter-spacing: 0.3px;
+    cursor: pointer;
+    box-shadow: 0 0 14px rgba(0, 217, 255, 0.4);
+    transition: transform 0.15s ease, filter 0.15s ease;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+}
+.app-install-pill i {
+    font-size: 11px;
+    color: #04111f;
+}
+.app-install-pill:active {
+    transform: scale(0.93) !important;
+    filter: brightness(1.15);
+}
+.is-pwa-standalone .app-install-pill,
+.is-pwa-standalone [data-pwa-install-btn] {
+    display: none !important;
+}
